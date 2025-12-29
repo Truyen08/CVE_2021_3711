@@ -1,0 +1,26 @@
+
+FROM alpine:3.14
+
+# Cài tool build, Python và các dependency cần thiết
+RUN apk add --no-cache build-base python3 py3-pip wget perl linux-headers
+
+#  Build OpenSSL 1.1.1k 
+ARG OS_VER=1.1.1k
+RUN wget https://www.openssl.org/source/openssl-$OS_VER.tar.gz && \
+    tar xzf openssl-$OS_VER.tar.gz && \
+    cd openssl-$OS_VER && \
+    ./config --prefix=/usr/local/openssl-$OS_VER shared enable-sm2 enable-ec && \
+    make -j$(nproc
+    ) && make install && \
+    cd / && rm -rf openssl-$OS_VER*
+
+#  Cập nhật PATH + LIBRARY PATH để dùng bản OpenSSL lỗi
+ENV PATH="/usr/local/openssl-1.1.1k/bin:${PATH}"
+ENV LD_LIBRARY_PATH="/usr/local/openssl-1.1.1k/lib:${LD_LIBRARY_PATH}"
+
+# Copy file Python mô phỏng crash (demoSM2.py)
+WORKDIR /demo
+COPY demoSM2.py /demo/demoSM2.py
+
+# Chạy file Python khi container start
+CMD ["python3", "demoSM2.py"]
