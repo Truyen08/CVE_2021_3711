@@ -1,14 +1,28 @@
-# Docker Scout demo service
+Docker Scout Demo – CVE-2021-3711
 
-A repository containing an application and Dockerfile to demonstrate the use of Docker Scout to analyze and remediate CVEs in a container image.
+Repo này dùng để demo và nghiên cứu lỗ hổng CVE-2021-3711 (liên quan đến OpenSSL) trong container image, thông qua việc phân tích CVE bằng Docker Scout.
 
-Read the [Docker Scout Quickstart](https://docs.docker.com/scout/quickstart) for a full walkthrough. You can build and run the image with the following command:
+Ứng dụng mẫu được build trong Docker image có chứa:
 
-```shell
-docker build -t scout-demo:v1 .
-docker run scout-demo:v1
-```
+Base image cũ (Alpine)
 
-The application consists of a basic ExpressJS server and uses an intentionally old version of Express and Alpine base image.
- 
- 
+Thư viện dễ bị tổn thương (OpenSSL phiên bản cũ)
+
+Mục tiêu chính: minh họa cách phát hiện, phân tích và khắc phục CVE trong môi trường container
+
+Mục tiêu demo
+
+Quét và phát hiện CVE-2021-3711 bằng Docker Scout
+
+Hiểu ảnh hưởng của CVE trong image
+
+Thực hành cập nhật base image / dependency để remediation
+
+
+Nguồn & Bản quyền
+
+Dự án này được chỉnh sửa và sử dụng cho mục đích học tập / nghiên cứu dựa trên repo gốc của Docker:
+
+Original repository: https://github.com/docker/scout-demo-service
+
+Author: Docker, Inc.
