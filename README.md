@@ -1,28 +1,47 @@
-Docker Scout Demo – CVE-2021-3711
+# Docker Scout Demo – CVE-2021-3711
 
-Repo này dùng để demo và nghiên cứu lỗ hổng CVE-2021-3711 (liên quan đến OpenSSL) trong container image, thông qua việc phân tích CVE bằng Docker Scout.
+## Overview
 
-Ứng dụng mẫu được build trong Docker image có chứa:
+This repository is designed for research and demonstration of the CVE-2021-3711 vulnerability (OpenSSL-related) within container images. It provides practical examples of vulnerability detection and analysis using Docker Scout and modern security scanning tools.
 
-Base image cũ (Alpine)
+## Project Description
 
-Thư viện dễ bị tổn thương (OpenSSL phiên bản cũ)
+The sample application is containerized in a Docker image that intentionally contains:
 
-Mục tiêu chính: minh họa cách phát hiện, phân tích và khắc phục CVE trong môi trường container
+- An outdated base image (Alpine with legacy dependencies)
+- Vulnerable libraries (older versions of OpenSSL)
 
-Mục tiêu demo
+## Primary Objectives
 
-Quét và phát hiện CVE-2021-3711 bằng Docker Scout
+This project demonstrates how to:
 
-Hiểu ảnh hưởng của CVE trong image
+- **Detect and identify** CVE-2021-3711 vulnerabilities using Docker Scout and Trivy
+- **Understand the impact** of CVEs on container images and runtime security
+- **Remediate vulnerabilities** through base image updates and dependency management
 
-Thực hành cập nhật base image / dependency để remediation
+## Use Cases
 
+This repository is ideal for:
 
-Nguồn & Bản quyền
+- Security professionals learning vulnerability scanning techniques
+- DevOps engineers improving container security practices
+- Development teams implementing vulnerability management workflows
+- Educational institutions teaching container security best practices
 
-Dự án này được chỉnh sửa và sử dụng cho mục đích học tập / nghiên cứu dựa trên repo gốc của Docker:
+## Getting Started
 
-Original repository: https://github.com/docker/scout-demo-service
+Refer to the individual configuration files for deployment instructions:
 
-Author: Docker, Inc.
+- `Dockerfile` – Standard containerization setup
+- `dockerfile.openssl_demo` – Specialized OpenSSL vulnerability demonstration
+- `app.js` – Sample Node.js application
+- `package.json` – Application dependencies
+- `demoSM2.py` – Additional demonstration script
+
+## References & Attribution
+
+This project is a modified adaptation of the original Docker Scout demonstration, intended for educational and research purposes.
+
+**Original Repository:** https://github.com/docker/scout-demo-service
+
+**Author:** Docker, Inc.
